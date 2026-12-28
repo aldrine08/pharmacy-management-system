@@ -25,6 +25,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_active' => 'boolean',
         ];
     }
 
@@ -47,4 +48,35 @@ class User extends Authenticatable
             ->withPivot('is_primary')
             ->withTimestamps();
     }
+
+    /**
+ * Check whether the user has any of the supplied roles.
+ */
+public function hasAnyRole(string ...$roles): bool
+{
+    if (empty($roles)) {
+        return false;
+    }
+
+    return $this->roles()
+        ->whereIn('roles.name', $roles)
+        ->exists();
+}
+
+/**
+ * Check whether the user has a specific permission.
+ */
+public function hasPermission(string $permission): bool
+{
+    // The System Owner has unrestricted system access.
+    if ($this->hasAnyRole('owner')) {
+        return true;
+    }
+
+    return $this->roles()
+        ->whereHas('permissions', function ($query) use ($permission) {
+            $query->where('permissions.name', $permission);
+        })
+        ->exists();
+}
 }
