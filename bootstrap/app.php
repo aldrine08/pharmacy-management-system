@@ -22,6 +22,13 @@ return Application::configure(basePath: dirname(__DIR__))
             'permission' => EnsureUserHasPermission::class,
         ]);
 
+         // Enforce account activation across all web routes,
+    // including authenticated Fortify routes.
+    $middleware->appendToGroup(
+        'web',
+        EnsureAccountIsActive::class
+    );
+
     })
     ->withExceptions(function (Exceptions $exceptions): void {
 

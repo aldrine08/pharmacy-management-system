@@ -19,7 +19,9 @@ class PermissionSeeder extends Seeder
             ['name' => 'users.create', 'display_name' => 'Create Users', 'module' => 'users'],
             ['name' => 'users.update', 'display_name' => 'Update Users', 'module' => 'users'],
             ['name' => 'users.deactivate', 'display_name' => 'Deactivate Users', 'module' => 'users'],
+            ['name' => 'users.reset_password', 'display_name' => 'Send Password Reset Links', 'module' => 'users'],
             ['name' => 'users.assign_roles', 'display_name' => 'Assign User Roles', 'module' => 'users'],
+            
 
             // Locations
             ['name' => 'locations.view', 'display_name' => 'View Locations', 'module' => 'locations'],
