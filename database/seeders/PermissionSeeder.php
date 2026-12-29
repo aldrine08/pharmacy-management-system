@@ -76,6 +76,11 @@ class PermissionSeeder extends Seeder
 
             // Settings
             ['name' => 'settings.manage', 'display_name' => 'Manage Settings', 'module' => 'settings'],
+
+            // Batch and Expiry Management
+            ['name' => 'batches.view','display_name' => 'View Product Batches','module' => 'inventory',],
+            ['name' => 'batches.create','display_name' => 'Register Product Batches','module' => 'inventory',],
+
         ];
 
         foreach ($permissions as $permission) {

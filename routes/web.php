@@ -2,6 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Owner\UserController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\Inventory\BatchController;
 
 /*
 |--------------------------------------------------------------------------
@@ -190,5 +192,78 @@ Route::middleware(['auth'])->group(function () {
                 ->name('dashboard');
 
         });
+    
+
+        /*
+|--------------------------------------------------------------------------
+| Product Catalogue Routes
+|--------------------------------------------------------------------------
+*/
+
+Route::middleware(['auth'])->group(function () {
+
+    // Product directory.
+    Route::get('/products', [ProductController::class, 'index'])
+        ->middleware('permission:products.view')
+        ->name('products.index');
+
+    // Product registration.
+    Route::get('/products/create', [ProductController::class, 'create'])
+        ->middleware('permission:products.create')
+        ->name('products.create');
+
+    Route::post('/products', [ProductController::class, 'store'])
+        ->middleware('permission:products.create')
+        ->name('products.store');
+
+    // Product editing.
+    Route::get('/products/{product}/edit', [ProductController::class, 'edit'])
+        ->middleware('permission:products.update')
+        ->name('products.edit');
+
+    Route::put('/products/{product}', [ProductController::class, 'update'])
+        ->middleware('permission:products.update')
+        ->name('products.update');
+
+    // Product activation and deactivation.
+    Route::patch('/products/{product}/status', [ProductController::class, 'toggleStatus'])
+        ->middleware('permission:products.deactivate')
+        ->name('products.toggle-status');
+
+});
+
+
+/*
+|--------------------------------------------------------------------------
+| Batch and Expiry Management Routes
+|--------------------------------------------------------------------------
+*/
+
+Route::middleware(['auth'])->group(function () {
+
+    Route::get('/inventory/batches', [BatchController::class, 'index'])
+        ->middleware('permission:batches.view')
+        ->name('inventory.batches.index');
+
+    Route::get('/inventory/batches/create', [BatchController::class, 'create'])
+        ->middleware([
+            'permission:batches.create',
+            'permission:stock.receive',
+        ])
+        ->name('inventory.batches.create');
+
+    Route::post('/inventory/batches', [BatchController::class, 'store'])
+        ->middleware([
+            'permission:batches.create',
+            'permission:stock.receive',
+        ])
+        ->name('inventory.batches.store');
+
+    Route::get('/inventory/batches/{productBatch}', [BatchController::class, 'show'])
+        ->middleware('permission:batches.view')
+        ->name('inventory.batches.show');
+
+});
+
 
 });

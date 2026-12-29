@@ -48,6 +48,45 @@
 
                 </a>
 
+                {{-- Main Navigation --}}
+
+<nav class="hidden items-center gap-2 md:flex">
+
+    @if(auth()->user()->hasPermission('products.view'))
+
+        <a
+            href="{{ route('products.index') }}"
+            class="rounded-lg px-4 py-2 text-sm font-semibold text-slate-600 transition hover:bg-emerald-50 hover:text-emerald-700"
+        >
+            Product Catalogue
+        </a>
+
+    @endif
+
+    @if(auth()->user()->hasPermission('products.create'))
+
+        <a
+            href="{{ route('products.create') }}"
+            class="rounded-lg px-4 py-2 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-50"
+        >
+            Register Product
+        </a>
+
+    @endif
+
+    @if(auth()->user()->hasPermission('batches.view'))
+
+    <a
+        href="{{ route('inventory.batches.index') }}"
+        class="rounded-lg px-4 py-2 text-sm font-semibold text-slate-600 transition hover:bg-emerald-50 hover:text-emerald-700"
+    >
+        Batch & Expiry
+    </a>
+
+@endif
+
+</nav>
+
                 <div class="flex items-center gap-3 sm:gap-6">
 
                     <div class="hidden text-right sm:block">
@@ -122,6 +161,9 @@
         </footer>
 
     </div>
+
+    {{-- Render page-specific JavaScript --}}
+@stack('scripts')
 
 </body>
 </html>

@@ -51,6 +51,8 @@ class RolePermissionSeeder extends Seeder
                 'customers.manage',
                 'reports.view',
                 'reports.export',
+                'batches.view',
+                'batches.create',
             ],
 
             'pharmacist' => [
@@ -62,6 +64,7 @@ class RolePermissionSeeder extends Seeder
                 'sales.create',
                 'customers.view',
                 'customers.manage',
+                'batches.view',
             ],
 
             'inventory_manager' => [
@@ -83,6 +86,8 @@ class RolePermissionSeeder extends Seeder
                 'purchases.receive',
                 'reports.view',
                 'reports.export',
+                'batches.view',
+                'batches.create',
             ],
 
             'cashier' => [

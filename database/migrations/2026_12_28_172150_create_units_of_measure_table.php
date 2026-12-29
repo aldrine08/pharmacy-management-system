@@ -1,0 +1,34 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('units_of_measure', function (Blueprint $table) {
+            $table->id();
+
+            $table->string('name', 80);
+
+            // Examples: tablet, kg, ml, box, bottle.
+            $table->string('abbreviation', 20)->unique();
+
+            // count, mass, volume, packaging, other.
+            $table->string('unit_type', 30)->default('count');
+
+            $table->boolean('is_active')->default(true);
+
+            $table->timestamps();
+
+            $table->index(['unit_type', 'is_active']);
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('units_of_measure');
+    }
+};

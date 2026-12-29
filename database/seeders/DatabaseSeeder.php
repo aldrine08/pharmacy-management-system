@@ -27,6 +27,10 @@ class DatabaseSeeder extends Seeder
                      RoleSeeder::class,
                      PermissionSeeder::class,
                      RolePermissionSeeder::class,
+
+                      // Product catalogue foundations
+                     ProductCategorySeeder::class,
+                     UnitOfMeasureSeeder::class,
                 ]);
                 
     }
